@@ -1,0 +1,1022 @@
+defaults:
+  source: dune
+  publication_lag: 4h
+  tolerance: 48h
+  performance: auto
+  status: active
+  gold_eligible: true
+  ml_feature_allowed: true
+
+metrics:
+  # ---------------------------------------------------------------------------
+  # Legacy / cost-optimized corepack — kept for backward compatibility and cost.
+  # Produces the historical CEX/stablecoin/whale metrics in one Dune scan.
+  # ---------------------------------------------------------------------------
+  dune_corepack_v1:
+    block: legacy_corepack
+    layer: shock
+    domain: multi_domain_onchain_flows
+    family: bundle
+    status: active_legacy_validated
+    cost_tier: optimized_bundle
+    sql_file: dune_corepack_v1.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    economic_identity: bundled_legacy_cex_stablecoin_whale_flows_v1
+    output_metrics:
+      - stablecoin_net_issuance
+      - cex_stablecoin_netflow
+      - btc_cex_netflow
+      - eth_cex_netflow
+      - whale_to_cex_flow
+
+
+  # ---------------------------------------------------------------------------
+  # Sprint 86Y.15.1 — Generic CEX Netflow Split Queries.
+  # Same logical output metric (`generic_cex_netflow`), but one Dune query per
+  # chain/scope to avoid the 2-minute timeout seen with the monolithic SQL.
+  # Economic normalization beyond native BTC / stablecoin USD value is deferred
+  # under DT-DUNE-001.
+  # ---------------------------------------------------------------------------
+  generic_cex_netflow_btc:
+    block: generic_cex_flows
+    layer: shock
+    domain: cex_flows
+    family: generic_netflow
+    status: active_candidate
+    cost_tier: medium
+    sql_file: generic_cex_netflow_btc.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: BTC
+    output_metrics:
+      - generic_cex_netflow
+    economic_identity: generic_cex_netflow_bitcoin_btc_v1
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  generic_cex_netflow_ethereum_stablecoins:
+    block: generic_cex_flows
+    layer: shock
+    domain: cex_flows
+    family: generic_netflow
+    status: deprecated_timeout_split_in_86Y15_2
+    cost_tier: high_timeout_risk
+    sql_file: generic_cex_netflow_ethereum_stablecoins.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - generic_cex_netflow
+    economic_identity: generic_cex_netflow_ethereum_stablecoins_v1_deprecated
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: false
+    ml_feature_allowed: false
+
+  generic_cex_netflow_ethereum_usdt:
+    block: generic_cex_flows
+    layer: shock
+    domain: cex_flows
+    family: generic_netflow
+    status: active_candidate
+    cost_tier: medium_split
+    sql_file: generic_cex_netflow_ethereum_usdt.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - generic_cex_netflow
+    economic_identity: generic_cex_netflow_ethereum_usdt_v1
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  generic_cex_netflow_ethereum_usdc:
+    block: generic_cex_flows
+    layer: shock
+    domain: cex_flows
+    family: generic_netflow
+    status: active_candidate
+    cost_tier: medium_split
+    sql_file: generic_cex_netflow_ethereum_usdc.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - generic_cex_netflow
+    economic_identity: generic_cex_netflow_ethereum_usdc_v1
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  generic_cex_netflow_ethereum_dai:
+    block: generic_cex_flows
+    layer: shock
+    domain: cex_flows
+    family: generic_netflow
+    status: active_candidate
+    cost_tier: medium_split
+    sql_file: generic_cex_netflow_ethereum_dai.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - generic_cex_netflow
+    economic_identity: generic_cex_netflow_ethereum_dai_v1
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  generic_cex_netflow_ethereum_fdusd:
+    block: generic_cex_flows
+    layer: shock
+    domain: cex_flows
+    family: generic_netflow
+    status: active_candidate
+    cost_tier: medium_split
+    sql_file: generic_cex_netflow_ethereum_fdusd.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - generic_cex_netflow
+    economic_identity: generic_cex_netflow_ethereum_fdusd_v1
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  generic_cex_netflow_ethereum_tusd:
+    block: generic_cex_flows
+    layer: shock
+    domain: cex_flows
+    family: generic_netflow
+    status: active_candidate
+    cost_tier: medium_split
+    sql_file: generic_cex_netflow_ethereum_tusd.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - generic_cex_netflow
+    economic_identity: generic_cex_netflow_ethereum_tusd_v1
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  generic_cex_netflow_arbitrum_stablecoins:
+    block: generic_cex_flows
+    layer: shock
+    domain: cex_flows
+    family: generic_netflow
+    status: active_candidate
+    cost_tier: medium
+    sql_file: generic_cex_netflow_arbitrum_stablecoins.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - generic_cex_netflow
+    economic_identity: generic_cex_netflow_arbitrum_stablecoins_v1
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  generic_cex_netflow_base_stablecoins:
+    block: generic_cex_flows
+    layer: shock
+    domain: cex_flows
+    family: generic_netflow
+    status: active_candidate
+    cost_tier: medium
+    sql_file: generic_cex_netflow_base_stablecoins.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - generic_cex_netflow
+    economic_identity: generic_cex_netflow_base_stablecoins_v1
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  generic_cex_netflow_optimism_stablecoins:
+    block: generic_cex_flows
+    layer: shock
+    domain: cex_flows
+    family: generic_netflow
+    status: active_candidate
+    cost_tier: medium
+    sql_file: generic_cex_netflow_optimism_stablecoins.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - generic_cex_netflow
+    economic_identity: generic_cex_netflow_optimism_stablecoins_v1
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  generic_cex_netflow_polygon_stablecoins:
+    block: generic_cex_flows
+    layer: shock
+    domain: cex_flows
+    family: generic_netflow
+    status: active_candidate
+    cost_tier: medium
+    sql_file: generic_cex_netflow_polygon_stablecoins.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - generic_cex_netflow
+    economic_identity: generic_cex_netflow_polygon_stablecoins_v1
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  generic_cex_netflow_avalanche_c_stablecoins:
+    block: generic_cex_flows
+    layer: shock
+    domain: cex_flows
+    family: generic_netflow
+    status: active_candidate
+    cost_tier: medium
+    sql_file: generic_cex_netflow_avalanche_c_stablecoins.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - generic_cex_netflow
+    economic_identity: generic_cex_netflow_avalanche_c_stablecoins_v1
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  generic_cex_netflow_bnb_stablecoins:
+    block: generic_cex_flows
+    layer: shock
+    domain: cex_flows
+    family: generic_netflow
+    status: active_candidate
+    cost_tier: medium
+    sql_file: generic_cex_netflow_bnb_stablecoins.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - generic_cex_netflow
+    economic_identity: generic_cex_netflow_bnb_stablecoins_v1
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  generic_cex_netflow:
+    block: generic_cex_flows
+    layer: shock
+    domain: cex_flows
+    family: generic_netflow
+    status: research_only_timeout_risk
+    cost_tier: high
+    sql_file: generic_cex_netflow.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: mixed
+    output_metrics:
+      - generic_cex_netflow
+    economic_identity: generic_cex_netflow_monolithic_research_only_v1
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: false
+    ml_feature_allowed: false
+
+  # ---------------------------------------------------------------------------
+  # Legacy individual metrics — retained so old tests/CLIs remain valid.
+  # Prefer dune_corepack_v1 for broad backfills when possible.
+  # ---------------------------------------------------------------------------
+  stablecoin_net_issuance:
+    block: legacy_stablecoin_liquidity
+    layer: slow_macro
+    domain: stablecoin_liquidity
+    family: net_issuance_flow
+    status: active_legacy_validated
+    cost_tier: medium
+    sql_file: stablecoin_net_issuance.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    economic_identity: stablecoin_supply_change_net_issuance_usd
+
+  cex_stablecoin_netflow:
+    block: legacy_cex_flows
+    layer: shock
+    domain: cex_flows
+    family: netflow
+    status: active_legacy_validated
+    cost_tier: medium
+    sql_file: cex_stablecoin_netflow.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    economic_identity: stablecoin_net_flow_to_from_labeled_cex_wallets_usd
+
+  btc_cex_netflow:
+    block: legacy_cex_flows
+    layer: shock
+    domain: cex_flows
+    family: netflow
+    status: active_legacy_validated
+    cost_tier: medium
+    sql_file: btc_cex_netflow.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: BTC
+    economic_identity: btc_net_flow_to_from_labeled_cex_wallets
+
+  eth_cex_netflow:
+    block: legacy_cex_flows
+    layer: shock
+    domain: cex_flows
+    family: netflow
+    status: active_legacy_validated
+    cost_tier: medium
+    sql_file: eth_cex_netflow.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: ETH
+    economic_identity: eth_net_flow_to_from_labeled_cex_wallets
+
+  whale_to_cex_flow:
+    block: legacy_whale_flows
+    layer: shock
+    domain: whale_flows
+    family: cex_inflow_proxy
+    status: active_legacy_validated
+    cost_tier: medium
+    sql_file: whale_to_cex_flow.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    economic_identity: large_wallet_flow_to_labeled_cex_wallets_usd
+
+  # ---------------------------------------------------------------------------
+  # Sprint84A granular production candidates — kept as atomic features.
+  # ---------------------------------------------------------------------------
+  bridge_inflow_usd:
+    block: A_bridge_flows_atomic
+    layer: shock
+    domain: bridge_flows
+    family: gross_inflow
+    status: active_legacy_validated
+    cost_tier: medium
+    sql_file: bridge_inflow_usd.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    economic_identity: bridge_destination_chain_gross_inflow_usd
+
+  bridge_outflow_usd:
+    block: A_bridge_flows_atomic
+    layer: shock
+    domain: bridge_flows
+    family: gross_outflow
+    status: active_legacy_validated
+    cost_tier: medium
+    sql_file: bridge_outflow_usd.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    economic_identity: bridge_source_chain_gross_outflow_usd
+
+  net_bridge_flow_usd:
+    block: A_bridge_flows_atomic
+    layer: shock
+    domain: bridge_flows
+    family: netflow
+    status: active_legacy_validated
+    cost_tier: medium
+    sql_file: net_bridge_flow_usd.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    economic_identity: bridge_chain_netflow_usd_atomic
+
+  bridge_inflow_acceleration_usd:
+    block: A_bridge_flows_atomic
+    layer: shock
+    domain: bridge_flows
+    family: acceleration
+    status: active_legacy_validated
+    cost_tier: medium
+    sql_file: bridge_inflow_acceleration_usd.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    economic_identity: bridge_inflow_day_over_day_change_usd
+
+  chain_bridge_inflow_share:
+    block: A_bridge_flows_atomic
+    layer: slow_macro
+    domain: bridge_flows
+    family: dominance_share
+    status: active_legacy_validated
+    cost_tier: medium
+    sql_file: chain_bridge_inflow_share.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: ratio
+    economic_identity: bridge_chain_share_of_total_inflow
+
+  stablecoin_supply_usd:
+    block: B_stablecoin_liquidity_atomic
+    layer: slow_macro
+    domain: stablecoin_liquidity
+    family: stock
+    status: active_legacy_validated
+    cost_tier: medium
+    sql_file: stablecoin_supply_usd.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    economic_identity: stablecoin_supply_by_chain_asset_usd_atomic
+
+  stablecoin_total_supply_usd:
+    block: B_stablecoin_liquidity_atomic
+    layer: slow_macro
+    domain: stablecoin_liquidity
+    family: stock
+    status: active_legacy_validated
+    cost_tier: medium
+    sql_file: stablecoin_total_supply_usd.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    economic_identity: stablecoin_total_supply_usd_atomic
+
+  stablecoin_growth_rate_1d:
+    block: B_stablecoin_liquidity_atomic
+    layer: slow_macro
+    domain: stablecoin_liquidity
+    family: growth_rate
+    status: active_legacy_validated
+    cost_tier: medium
+    sql_file: stablecoin_growth_rate_1d.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: pct
+    economic_identity: stablecoin_supply_one_day_growth_rate
+
+  stablecoin_chain_dominance:
+    block: B_stablecoin_liquidity_atomic
+    layer: slow_macro
+    domain: stablecoin_liquidity
+    family: dominance_share
+    status: active_legacy_validated
+    cost_tier: medium
+    sql_file: stablecoin_chain_dominance.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: ratio
+    economic_identity: stablecoin_chain_share_of_total_supply
+
+  stablecoin_transfer_volume_usd:
+    block: B_stablecoin_liquidity_atomic
+    layer: shock
+    domain: stablecoin_liquidity
+    family: transfer_volume
+    status: active_legacy_validated
+    cost_tier: medium
+    sql_file: stablecoin_transfer_volume_usd.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    economic_identity: stablecoin_transfer_volume_usd_atomic
+
+  defi_borrow_event_count:
+    block: D_defi_leverage_atomic
+    layer: shock
+    domain: defi_leverage
+    family: event_count
+    status: active_legacy_validated
+    cost_tier: low
+    sql_file: defi_borrow_event_count.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: count
+    economic_identity: defi_borrow_event_count_proxy
+
+  defi_repay_event_count:
+    block: D_defi_leverage_atomic
+    layer: shock
+    domain: defi_leverage
+    family: event_count
+    status: active_legacy_validated
+    cost_tier: low
+    sql_file: defi_repay_event_count.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: count
+    economic_identity: defi_repay_event_count_proxy
+
+  defi_supply_event_count:
+    block: D_defi_leverage_atomic
+    layer: shock
+    domain: defi_leverage
+    family: event_count
+    status: active_legacy_validated
+    cost_tier: low
+    sql_file: defi_supply_event_count.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: count
+    economic_identity: defi_supply_event_count_proxy
+
+  defi_liquidation_event_count:
+    block: D_defi_leverage_atomic
+    layer: shock
+    domain: defi_leverage
+    family: event_count
+    status: active_legacy_validated
+    cost_tier: low
+    sql_file: defi_liquidation_event_count.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: count
+    economic_identity: defi_liquidation_event_count_proxy
+
+  defi_net_borrow_event_pressure:
+    block: D_defi_leverage_atomic
+    layer: shock
+    domain: defi_leverage
+    family: pressure_proxy
+    status: active_legacy_validated
+    cost_tier: low
+    sql_file: defi_net_borrow_event_pressure.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: count
+    economic_identity: defi_borrow_minus_repay_event_pressure_proxy
+
+  defi_leverage_stress_score_proxy:
+    block: D_defi_leverage_atomic
+    layer: shock
+    domain: defi_leverage
+    family: stress_proxy
+    status: active_legacy_validated
+    cost_tier: low
+    sql_file: defi_leverage_stress_score_proxy.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: score
+    economic_identity: defi_leverage_stress_score_proxy_event_based
+
+  # ---------------------------------------------------------------------------
+  # Sprint84C Macro Core A/B/D — validated through Silver PIT-safe.
+  # These are semantic aggregate queries. They do not replace legacy CEX metrics.
+  # ---------------------------------------------------------------------------
+  bridge_flows_by_route:
+    block: A_bridge_flows
+    layer: research_only
+    domain: bridge_flows
+    family: route_flow
+    status: research_only
+    cost_tier: very_high
+    sql_file: bridge_flows_by_route.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    economic_identity: bridge_route_gross_flows_usd_by_source_destination_chain
+
+  bridge_chain_netflow:
+    block: A_bridge_flows
+    layer: shock
+    domain: bridge_flows
+    family: netflow
+    status: active
+    cost_tier: medium
+    sql_file: bridge_chain_netflow.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    economic_identity: bridge_chain_netflow_usd_semantic
+
+
+  bridge_asset_route_flow:
+    block: bridge_flows
+    layer: liquidity_rotation
+    domain: interchain_flows
+    family: bridge_route_flow
+    status: active_validated_86Y17_3C_integrated_86Y17_5
+    cost_tier: low_aggregated_validated
+    sql_file: bridge_asset_route_flow.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 1D
+    tolerance: 370D
+    unit: USD
+    output_metrics:
+      - bridge_asset_route_flow
+    economic_identity: bridge_asset_route_flow_aggregate_usd_by_route_v1
+    economic_identity_key: [timestamp, metric_name, granularity, source_chain, destination_chain, chain, asset, bridge, route]
+    gold_eligible: true
+    ml_feature_allowed: true
+    description: "Aggregated USD bridge route flow, validated in 86Y.17.3C. Asset bucket is ALL_ASSETS_USD, not token-level."
+
+  dominant_destination_chain:
+    block: A_bridge_flows
+    layer: slow_macro
+    domain: bridge_flows
+    family: dominance
+    status: active
+    cost_tier: low
+    sql_file: dominant_destination_chain.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    economic_identity: dominant_bridge_destination_chain_by_inflow_usd
+
+  stablecoin_supply_by_chain_token:
+    block: B_stablecoin_liquidity
+    layer: slow_macro
+    domain: stablecoin_liquidity
+    family: stock
+    status: active
+    cost_tier: medium
+    sql_file: stablecoin_supply_by_chain_token.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    economic_identity: stablecoin_supply_stock_by_chain_token_usd
+
+  stablecoin_supply_chain_total:
+    block: B_stablecoin_liquidity
+    layer: slow_macro
+    domain: stablecoin_liquidity
+    family: stock
+    status: active
+    cost_tier: low
+    sql_file: stablecoin_supply_chain_total.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    economic_identity: stablecoin_supply_stock_by_chain_total_usd
+
+  stablecoin_transfer_volume:
+    block: B_stablecoin_liquidity
+    layer: shock
+    domain: stablecoin_liquidity
+    family: transfer_volume
+    status: active
+    cost_tier: medium
+    sql_file: stablecoin_transfer_volume.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    economic_identity: stablecoin_transfer_volume_usd_semantic
+
+  stablecoin_velocity:
+    block: B_stablecoin_liquidity
+    layer: shock
+    domain: stablecoin_liquidity
+    family: velocity
+    status: active
+    cost_tier: medium
+    sql_file: stablecoin_velocity.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: ratio
+    economic_identity: stablecoin_transfer_volume_divided_by_supply_proxy
+
+  defi_lending_events:
+    block: D_defi_leverage
+    layer: shock
+    domain: defi_leverage
+    family: event_count
+    status: active
+    cost_tier: low
+    sql_file: defi_lending_events.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: count
+    economic_identity: defi_lending_event_count_by_event_type_protocol_chain
+
+  defi_lending_protocol_summary:
+    block: D_defi_leverage
+    layer: shock
+    domain: defi_leverage
+    family: protocol_summary
+    status: active
+    cost_tier: low
+    sql_file: defi_lending_protocol_summary.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: count
+    economic_identity: defi_lending_protocol_event_summary
+
+  defi_lending_global_stress:
+    block: D_defi_leverage
+    layer: shock
+    domain: defi_leverage
+    family: stress_proxy
+    status: active
+    cost_tier: low
+    sql_file: defi_lending_global_stress.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: score
+    economic_identity: defi_lending_global_stress_event_proxy
+
+  btc_cex_netflow_diagnostics:
+    block: diagnostics
+    layer: diagnostics
+    domain: cex_flows
+    family: diagnostics
+    status: diagnostic
+    cost_tier: low
+    sql_file: diagnostics/btc_cex_netflow_diagnostics.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 0h
+    tolerance: 7D
+    unit: encoded_count
+    economic_identity: btc_cex_address_match_health
+    gold_eligible: false
+    ml_feature_allowed: false
+
+  btc_address_format_diagnostics:
+    block: diagnostics
+    layer: diagnostics
+    domain: cex_flows
+    family: diagnostics
+    status: diagnostic
+    cost_tier: low
+    sql_file: diagnostics/btc_address_format_diagnostics.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 0h
+    tolerance: 7D
+    unit: encoded_count
+    economic_identity: btc_address_format_diagnostics
+    gold_eligible: false
+    ml_feature_allowed: false
+
+
+  # ---------------------------------------------------------------------------
+  # Sprint 86Y.16 — Chain Whale To CEX Flow Split Queries.
+  # Same logical output metric (`chain_whale_to_cex_flow`), but one Dune query per
+  # chain to keep execution below Dune's 2-minute timeout. EVM scope is stablecoins
+  # only with a fixed 1M USD large-transfer threshold. BTC uses a native 100 BTC
+  # threshold until DT-DUNE-002 economic normalization is implemented.
+  # ---------------------------------------------------------------------------
+  chain_whale_to_cex_flow_btc:
+    block: chain_whale_flows
+    layer: shock
+    domain: cex_flows
+    family: whale_to_cex
+    status: active_candidate
+    cost_tier: medium
+    sql_file: chain_whale_to_cex_flow_btc.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: BTC
+    output_metrics:
+      - chain_whale_to_cex_flow
+    economic_identity: bitcoin_btc_native_threshold_100btc
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  chain_whale_to_cex_flow_ethereum:
+    block: chain_whale_flows
+    layer: shock
+    domain: cex_flows
+    family: whale_to_cex
+    status: active_candidate
+    cost_tier: medium
+    sql_file: chain_whale_to_cex_flow_ethereum.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - chain_whale_to_cex_flow
+    economic_identity: ethereum_stablecoin_large_to_cex_usd_1m
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  chain_whale_to_cex_flow_arbitrum:
+    block: chain_whale_flows
+    layer: shock
+    domain: cex_flows
+    family: whale_to_cex
+    status: active_candidate
+    cost_tier: medium
+    sql_file: chain_whale_to_cex_flow_arbitrum.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - chain_whale_to_cex_flow
+    economic_identity: arbitrum_stablecoin_large_to_cex_usd_1m
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  chain_whale_to_cex_flow_base:
+    block: chain_whale_flows
+    layer: shock
+    domain: cex_flows
+    family: whale_to_cex
+    status: active_candidate
+    cost_tier: medium
+    sql_file: chain_whale_to_cex_flow_base.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - chain_whale_to_cex_flow
+    economic_identity: base_stablecoin_large_to_cex_usd_1m
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  chain_whale_to_cex_flow_optimism:
+    block: chain_whale_flows
+    layer: shock
+    domain: cex_flows
+    family: whale_to_cex
+    status: active_candidate
+    cost_tier: medium
+    sql_file: chain_whale_to_cex_flow_optimism.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - chain_whale_to_cex_flow
+    economic_identity: optimism_stablecoin_large_to_cex_usd_1m
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  chain_whale_to_cex_flow_polygon:
+    block: chain_whale_flows
+    layer: shock
+    domain: cex_flows
+    family: whale_to_cex
+    status: active_candidate
+    cost_tier: medium
+    sql_file: chain_whale_to_cex_flow_polygon.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - chain_whale_to_cex_flow
+    economic_identity: polygon_stablecoin_large_to_cex_usd_1m
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  chain_whale_to_cex_flow_avalanche_c:
+    block: chain_whale_flows
+    layer: shock
+    domain: cex_flows
+    family: whale_to_cex
+    status: active_candidate
+    cost_tier: medium
+    sql_file: chain_whale_to_cex_flow_avalanche_c.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - chain_whale_to_cex_flow
+    economic_identity: avalanche_c_stablecoin_large_to_cex_usd_1m
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+
+  chain_whale_to_cex_flow_bnb:
+    block: chain_whale_flows
+    layer: shock
+    domain: cex_flows
+    family: whale_to_cex
+    status: active_candidate
+    cost_tier: medium
+    sql_file: chain_whale_to_cex_flow_bnb.sql
+    source: dune
+    granularity: 1d
+    publication_lag: 4h
+    tolerance: 7D
+    unit: USD
+    output_metrics:
+      - chain_whale_to_cex_flow
+    economic_identity: bnb_stablecoin_large_to_cex_usd_1m
+    economic_identity_key: [timestamp, metric_name, granularity, chain, asset]
+    gold_eligible: true
+    ml_feature_allowed: true
+

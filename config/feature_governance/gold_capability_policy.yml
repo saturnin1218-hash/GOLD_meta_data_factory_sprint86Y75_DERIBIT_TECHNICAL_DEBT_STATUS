@@ -1,0 +1,15 @@
+# Sprint 85D.3 - Gold protection hooks
+exclude_capabilities:
+  - snapshot_only
+  - non_historical
+  - non_pit_safe
+exclude_historical_depth:
+  - none
+  - snapshot_only
+exclude_pit_safe:
+  - false
+allow_research_only: false
+warn_on:
+  - limited
+  - partial
+  - unknown

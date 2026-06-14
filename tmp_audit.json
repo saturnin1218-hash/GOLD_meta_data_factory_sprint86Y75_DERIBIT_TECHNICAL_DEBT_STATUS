@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "audit_version": "collection_coverage_v1_sprint85B",
+  "created_at": "2026-05-25T13:26:45.402417+00:00",
+  "symbol": "BTCUSDT",
+  "interval": "1h",
+  "start": "2024-01-01",
+  "end": "2024-01-10",
+  "expected_date_tokens": [
+    "2024-01"
+  ],
+  "roots": {
+    "raw_root": "data_raw",
+    "bronze_root": "data_bronze",
+    "silver_root": "data_silver",
+    "gold_root": "data_gold"
+  },
+  "sources": [
+    {
+      "source": "binance",
+      "status": "ABSENT",
+      "raw_files": 0,
+      "raw_manifests": 0,
+      "bronze_files": 0,
+      "bronze_manifests": 0,
+      "silver_files": 0,
+      "silver_manifests": 0,
+      "gold_files": 0,
+      "gold_manifests": 0,
+      "row_count_raw_manifest_sum": 0,
+      "row_count_bronze_manifest_sum": 0,
+      "row_count_silver_manifest_sum": 0,
+      "negative_age_count_sum": null,
+      "date_tokens_seen": [],
+      "granularities_seen": [],
+      "datasets_seen": [],
+      "sample_paths": [],
+      "warnings": [
+        "Silver Binance de base absent"
+      ]
+    },
+    {
+      "source": "dune",
+      "status": "ABSENT",
+      "raw_files": 0,
+      "raw_manifests": 0,
+      "bronze_files": 0,
+      "bronze_manifests": 0,
+      "silver_files": 0,
+      "silver_manifests": 0,
+      "gold_files": 0,
+      "gold_manifests": 0,
+      "row_count_raw_manifest_sum": 0,
+      "row_count_bronze_manifest_sum": 0,
+      "row_count_silver_manifest_sum": 0,
+      "negative_age_count_sum": null,
+      "date_tokens_seen": [],
+      "granularities_seen": [],
+      "datasets_seen": null,
+      "sample_paths": [],
+      "warnings": [
+        "Silver attendu mais absent pour cette source"
+      ]
+    }
+  ],
+  "summary": {
+    "ok": 0,
+    "partial": 0,
+    "absent": 2,
+    "source_count": 2
+  }
+}

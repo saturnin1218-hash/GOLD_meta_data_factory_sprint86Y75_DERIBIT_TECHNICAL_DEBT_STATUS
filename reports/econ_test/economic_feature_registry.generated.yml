@@ -1,0 +1,45 @@
+features:
+  dbnomics_btc_clean_regime_score:
+    category: Macro
+    description: Documentation économique inférée pour dbnomics btc clean regime score.
+    documentation_status: inferred
+    economic_interpretation: Interprétation économique à valider manuellement.
+    expected_direction: unknown
+    feature_type: macro_factor
+    formula: source_specific_transformation
+    horizon: unknown
+    limitations: Documentation générée automatiquement; validation métier requise
+      avant Gold/ML.
+    market_hypothesis: Hypothèse de marché à formaliser et tester par audit prédictif.
+    review_status: needs_review
+    source: DBnomics
+  deribit_block_trade_ratio:
+    category: Options Flow
+    description: Documentation économique inférée pour deribit block trade ratio.
+    documentation_status: manual
+    economic_interpretation: Mesure la part relative des block trades, souvent associés
+      aux flux institutionnels.
+    expected_direction: context_dependent
+    feature_type: options_flow
+    formula: block_trade_volume / total_volume
+    horizon: 1h-24h
+    limitations: Sensible aux gros prints isolés et à la qualité de classification.
+    market_hypothesis: Une hausse peut signaler une intervention d'acteurs sophistiqués
+      avant variation de prix ou de volatilité.
+    review_status: needs_review
+    source: Deribit
+  deribit_iv_p90:
+    category: Options Volatility
+    description: Documentation économique inférée pour deribit iv p90.
+    documentation_status: manual
+    economic_interpretation: Mesure le haut de distribution de volatilité implicite.
+    expected_direction: volatility_up
+    feature_type: implied_volatility
+    formula: percentile_90(implied_volatility)
+    horizon: 4h-24h
+    limitations: Indique surtout le risque de mouvement, pas toujours le sens.
+    market_hypothesis: Une hausse peut signaler stress, demande de protection ou anticipation
+      d'un mouvement ample.
+    review_status: needs_review
+    source: Deribit
+version: 86X.1

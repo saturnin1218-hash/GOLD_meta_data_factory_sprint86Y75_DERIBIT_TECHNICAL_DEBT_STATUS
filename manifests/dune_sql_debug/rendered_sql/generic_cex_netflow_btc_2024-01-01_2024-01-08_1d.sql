@@ -1,0 +1,48 @@
+-- Sprint 86Y.15.1 — Generic CEX Netflow Split Query: Bitcoin native BTC.
+-- Output metric_name remains generic_cex_netflow for chain+asset aggregation downstream.
+WITH cex_addresses AS (
+    SELECT DISTINCT
+        lower(from_utf8(from_hex(substr(cast(address AS varchar), 3)))) AS address
+    FROM cex.addresses
+    WHERE lower(cast(blockchain AS varchar)) = 'bitcoin'
+      AND address IS NOT NULL
+), inflows AS (
+    SELECT
+        date_trunc('day', o.block_time) AS bucket_ts,
+        sum(cast(o.value AS double)) AS inflow_btc
+    FROM bitcoin.outputs o
+    JOIN cex_addresses c ON lower(cast(o.address AS varchar)) = c.address
+    WHERE o.block_time >= TIMESTAMP '2024-01-01'
+      AND o.block_time < TIMESTAMP '2024-01-08'
+      AND o.address IS NOT NULL
+    GROUP BY 1
+), outflows AS (
+    SELECT
+        date_trunc('day', i.block_time) AS bucket_ts,
+        sum(cast(i.value AS double)) AS outflow_btc
+    FROM bitcoin.inputs i
+    JOIN cex_addresses c ON lower(cast(i.address AS varchar)) = c.address
+    WHERE i.block_time >= TIMESTAMP '2024-01-01'
+      AND i.block_time < TIMESTAMP '2024-01-08'
+      AND i.address IS NOT NULL
+      AND coalesce(i.is_coinbase, false) = false
+    GROUP BY 1
+), calendar AS (
+    SELECT bucket_ts FROM inflows
+    UNION
+    SELECT bucket_ts FROM outflows
+)
+SELECT
+    c.bucket_ts AS timestamp,
+    'generic_cex_netflow' AS metric_name,
+    'bitcoin' AS chain,
+    'BTC' AS asset,
+    coalesce(i.inflow_btc, 0) - coalesce(o.outflow_btc, 0) AS value,
+    'BTC' AS unit,
+    '1d' AS granularity
+FROM calendar c
+LEFT JOIN inflows i ON c.bucket_ts = i.bucket_ts
+LEFT JOIN outflows o ON c.bucket_ts = o.bucket_ts
+WHERE coalesce(i.inflow_btc, 0) <> 0
+   OR coalesce(o.outflow_btc, 0) <> 0
+ORDER BY 1;

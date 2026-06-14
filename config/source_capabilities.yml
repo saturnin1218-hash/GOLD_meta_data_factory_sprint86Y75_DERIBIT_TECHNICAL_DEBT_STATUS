@@ -1,0 +1,481 @@
+binance:
+  klines:
+    historical_depth: full
+    snapshot_only: false
+    realtime: true
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: true
+    recommended_for_regimes: true
+    notes: Core price/volume backbone.
+    data_quality: excellent
+    historical_integrity: full
+    pit_integrity: true
+    operational_cost: low
+    ml_scope: core
+    gold_policy: core_default
+  fundingRate:
+    historical_depth: full
+    snapshot_only: false
+    realtime: true
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: true
+    recommended_for_regimes: true
+    notes: Historical funding; strong derivatives regime signal.
+    data_quality: excellent
+    historical_integrity: full
+    pit_integrity: true
+    operational_cost: low
+    ml_scope: derivatives
+    gold_policy: core_default
+  metrics:
+    historical_depth: full
+    snapshot_only: false
+    realtime: true
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: true
+    recommended_for_regimes: true
+    notes: Binance futures metrics with publication/availability governance.
+    data_quality: excellent
+    historical_integrity: full
+    pit_integrity: true
+    operational_cost: medium
+    ml_scope: derivatives
+    gold_policy: core_default
+  aggTrades:
+    historical_depth: full
+    snapshot_only: false
+    realtime: true
+    pit_safe: true
+    recommended_for_ml: research_only
+    recommended_for_realtime: true
+    recommended_for_regimes: false
+    notes: Heavy event data; use after local Binance governance.
+    data_quality: excellent
+    historical_integrity: full
+    pit_integrity: true
+    operational_cost: very_high
+    ml_scope: microstructure
+    gold_policy: specialized
+  bookTicker:
+    historical_depth: full
+    snapshot_only: false
+    realtime: true
+    pit_safe: true
+    recommended_for_ml: research_only
+    recommended_for_realtime: true
+    recommended_for_regimes: false
+    notes: Very heavy; not default Gold.
+    data_quality: excellent
+    historical_integrity: full
+    pit_integrity: true
+    operational_cost: extreme
+    ml_scope: microstructure
+    gold_policy: specialized
+bybit:
+  funding_history:
+    historical_depth: good
+    snapshot_only: false
+    realtime: true
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: true
+    recommended_for_regimes: true
+    notes: Validated in Sprint 85C.1.
+    data_quality: good
+    historical_integrity: good
+    pit_integrity: true
+    operational_cost: low
+    ml_scope: derivatives
+    gold_policy: core_default
+  open_interest_history:
+    historical_depth: good
+    snapshot_only: false
+    realtime: true
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: true
+    recommended_for_regimes: true
+    notes: Validated hourly OI history.
+    data_quality: good
+    historical_integrity: good
+    pit_integrity: true
+    operational_cost: low
+    ml_scope: derivatives
+    gold_policy: core_default
+  mark_price_kline:
+    historical_depth: good
+    snapshot_only: false
+    realtime: true
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: true
+    recommended_for_regimes: true
+    data_quality: good
+    historical_integrity: good
+    pit_integrity: true
+    operational_cost: low
+    ml_scope: derivatives
+    gold_policy: optional
+  index_price_kline:
+    historical_depth: good
+    snapshot_only: false
+    realtime: true
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: true
+    recommended_for_regimes: true
+    data_quality: good
+    historical_integrity: good
+    pit_integrity: true
+    operational_cost: low
+    ml_scope: derivatives
+    gold_policy: optional
+  premium_index_kline:
+    historical_depth: good
+    snapshot_only: false
+    realtime: true
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: true
+    recommended_for_regimes: true
+    data_quality: good
+    historical_integrity: good
+    pit_integrity: true
+    operational_cost: low
+    ml_scope: derivatives
+    gold_policy: optional
+  liquidations:
+    historical_depth: none
+    snapshot_only: true
+    realtime: true
+    pit_safe: partial
+    recommended_for_ml: false
+    recommended_for_realtime: true
+    recommended_for_regimes: realtime_only
+    notes: REST deep history not validated; treat as live/snapshot unless Tardis or
+      archive source is used.
+    data_quality: partial
+    historical_integrity: snapshot_only
+    pit_integrity: partial
+    operational_cost: medium
+    ml_scope: realtime_only
+    gold_policy: excluded
+okx:
+  funding_rate_history:
+    historical_depth: limited
+    snapshot_only: false
+    realtime: true
+    pit_safe: partial
+    recommended_for_ml: false
+    recommended_for_realtime: true
+    recommended_for_regimes: realtime_only
+    notes: REST funding endpoint exists but returned empty for Jan 2024; use only
+      when coverage audit confirms rows.
+    data_quality: partial
+    historical_integrity: limited
+    pit_integrity: partial
+    operational_cost: low
+    ml_scope: realtime_only
+    gold_policy: excluded
+  open_interest_history:
+    historical_depth: none
+    snapshot_only: true
+    realtime: true
+    pit_safe: false
+    recommended_for_ml: false
+    recommended_for_realtime: true
+    recommended_for_regimes: realtime_only
+    notes: Observed latest-window data despite historical request; exclude from backtest
+      Gold.
+    data_quality: partial
+    historical_integrity: snapshot_only
+    pit_integrity: false
+    operational_cost: low
+    ml_scope: realtime_only
+    gold_policy: excluded
+  mark_price_history:
+    historical_depth: full
+    snapshot_only: false
+    realtime: true
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: true
+    recommended_for_regimes: true
+    notes: Validated historical candles.
+    data_quality: good
+    historical_integrity: full
+    pit_integrity: true
+    operational_cost: low
+    ml_scope: derivatives
+    gold_policy: optional
+  index_price_history:
+    historical_depth: full
+    snapshot_only: false
+    realtime: true
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: true
+    recommended_for_regimes: true
+    notes: Validated historical candles.
+    data_quality: good
+    historical_integrity: full
+    pit_integrity: true
+    operational_cost: low
+    ml_scope: derivatives
+    gold_policy: optional
+  long_short_account_ratio:
+    historical_depth: unknown
+    snapshot_only: false
+    realtime: true
+    pit_safe: partial
+    recommended_for_ml: research_only
+    recommended_for_realtime: true
+    recommended_for_regimes: research_only
+    data_quality: unknown
+    historical_integrity: unknown
+    pit_integrity: partial
+    operational_cost: low
+    ml_scope: research
+    gold_policy: research
+  open_interest_volume:
+    historical_depth: unknown
+    snapshot_only: false
+    realtime: true
+    pit_safe: partial
+    recommended_for_ml: research_only
+    recommended_for_realtime: true
+    recommended_for_regimes: research_only
+    data_quality: unknown
+    historical_integrity: unknown
+    pit_integrity: partial
+    operational_cost: low
+    ml_scope: research
+    gold_policy: research
+  spot_taker_volume:
+    historical_depth: unknown
+    snapshot_only: false
+    realtime: true
+    pit_safe: partial
+    recommended_for_ml: research_only
+    recommended_for_realtime: true
+    recommended_for_regimes: research_only
+    data_quality: unknown
+    historical_integrity: unknown
+    pit_integrity: partial
+    operational_cost: low
+    ml_scope: research
+    gold_policy: research
+dune:
+  bridge_chain_netflow:
+    historical_depth: full
+    snapshot_only: false
+    realtime: delayed
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: false
+    recommended_for_regimes: true
+    data_quality: excellent
+    historical_integrity: full
+    pit_integrity: true
+    operational_cost: medium
+    ml_scope: macro_onchain
+    gold_policy: core_default
+  stablecoin_velocity:
+    historical_depth: full
+    snapshot_only: false
+    realtime: delayed
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: false
+    recommended_for_regimes: true
+    data_quality: excellent
+    historical_integrity: full
+    pit_integrity: true
+    operational_cost: medium
+    ml_scope: macro_onchain
+    gold_policy: core_default
+  defi_lending_global_stress:
+    historical_depth: full
+    snapshot_only: false
+    realtime: delayed
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: false
+    recommended_for_regimes: true
+    data_quality: excellent
+    historical_integrity: full
+    pit_integrity: true
+    operational_cost: medium
+    ml_scope: macro_onchain
+    gold_policy: core_default
+deribit:
+  futures_snapshot:
+    historical_depth: limited
+    snapshot_only: false
+    realtime: true
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: true
+    recommended_for_regimes: true
+    data_quality: partial
+    historical_integrity: limited
+    pit_integrity: true
+    operational_cost: medium
+    ml_scope: derivatives
+    gold_policy: optional
+  options_snapshot:
+    historical_depth: limited
+    snapshot_only: false
+    realtime: true
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: true
+    recommended_for_regimes: true
+    data_quality: partial
+    historical_integrity: limited
+    pit_integrity: true
+    operational_cost: medium
+    ml_scope: options
+    gold_policy: optional
+  options_history:
+    historical_depth: good
+    snapshot_only: false
+    realtime: false
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: false
+    recommended_for_regimes: true
+    data_quality: good
+    historical_integrity: good
+    pit_integrity: true
+    operational_cost: medium
+    ml_scope: options
+    gold_policy: core_default
+defillama:
+  stablecoins:
+    historical_depth: good
+    snapshot_only: false
+    realtime: delayed
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: false
+    recommended_for_regimes: true
+    data_quality: good
+    historical_integrity: good
+    pit_integrity: true
+    operational_cost: low
+    ml_scope: macro_onchain
+    gold_policy: optional
+  chain_tvl:
+    historical_depth: good
+    snapshot_only: false
+    realtime: delayed
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: false
+    recommended_for_regimes: true
+    data_quality: good
+    historical_integrity: good
+    pit_integrity: true
+    operational_cost: low
+    ml_scope: macro_onchain
+    gold_policy: optional
+macro:
+  fred:
+    historical_depth: full
+    snapshot_only: false
+    realtime: delayed
+    pit_safe: partial
+    recommended_for_ml: true
+    recommended_for_realtime: false
+    recommended_for_regimes: true
+    notes: Observation-date proxy for selected stable series.
+    data_quality: excellent
+    historical_integrity: full
+    pit_integrity: partial
+    operational_cost: low
+    ml_scope: macro
+    gold_policy: core_default
+  alfred:
+    historical_depth: full
+    snapshot_only: false
+    realtime: delayed
+    pit_safe: true
+    recommended_for_ml: true
+    recommended_for_realtime: false
+    recommended_for_regimes: true
+    notes: True vintage/realtime semantics.
+    data_quality: excellent
+    historical_integrity: full
+    pit_integrity: true
+    operational_cost: low
+    ml_scope: macro
+    gold_policy: core_default
+yfinance:
+  market_context:
+    historical_depth: full
+    snapshot_only: false
+    realtime: delayed
+    pit_safe: partial
+    recommended_for_ml: true
+    recommended_for_realtime: false
+    recommended_for_regimes: true
+    notes: Use as market context, not exchange microstructure.
+    data_quality: good
+    historical_integrity: full
+    pit_integrity: partial
+    operational_cost: low
+    ml_scope: market_context
+    gold_policy: optional
+gold_profiles:
+  core:
+    description: 'Gold principal ML/backtest: datasets causaux, historiques, non exclus.'
+    include_scopes:
+    - core
+    - macro
+    - derivatives
+    - options
+    - macro_onchain
+    - market_context
+    include_policies:
+    - core_default
+    - optional
+    exclude_policies:
+    - excluded
+    - research
+    - specialized
+    exclude_integrities:
+    - snapshot_only
+    - unknown
+    require_pit_integrity:
+    - true
+    - 'true'
+  microstructure:
+    description: 'Gold spécialisé order-flow/HFT: datasets microstructure coûteux.'
+    include_scopes:
+    - microstructure
+    include_policies:
+    - specialized
+    exclude_policies:
+    - excluded
+    allow_high_operational_cost: true
+  realtime:
+    description: 'Gold live/realtime: signaux utiles en production live mais non backtest-safe.'
+    include_scopes:
+    - realtime_only
+    include_policies:
+    - excluded
+    - research
+    - optional
+    - core_default
+    backtest_allowed: false
+  research:
+    description: 'Profil exploration: datasets non encore qualifiés institutionnellement.'
+    include_scopes:
+    - research
+    include_policies:
+    - research
+    backtest_allowed: false

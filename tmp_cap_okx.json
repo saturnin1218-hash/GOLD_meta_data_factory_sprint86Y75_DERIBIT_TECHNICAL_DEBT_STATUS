@@ -1,0 +1,131 @@
+{
+  "status": "ok",
+  "config_path": "config/source_capabilities.yml",
+  "source": "okx",
+  "dataset": null,
+  "dataset_count": 7,
+  "warning_count": 5,
+  "warnings": [
+    {
+      "type": "DATASET_CAPABILITY_WARNING",
+      "source": "okx",
+      "dataset": "funding_rate_history",
+      "historical_depth": "limited",
+      "snapshot_only": false,
+      "pit_safe": "partial",
+      "recommended_for_ml": false,
+      "notes": "REST funding endpoint exists but returned empty for Jan 2024; use only when coverage audit confirms rows."
+    },
+    {
+      "type": "DATASET_CAPABILITY_WARNING",
+      "source": "okx",
+      "dataset": "open_interest_history",
+      "historical_depth": "none",
+      "snapshot_only": true,
+      "pit_safe": false,
+      "recommended_for_ml": false,
+      "notes": "Observed latest-window data despite historical request; exclude from backtest Gold."
+    },
+    {
+      "type": "DATASET_CAPABILITY_WARNING",
+      "source": "okx",
+      "dataset": "long_short_account_ratio",
+      "historical_depth": "unknown",
+      "snapshot_only": false,
+      "pit_safe": "partial",
+      "recommended_for_ml": "research_only",
+      "notes": null
+    },
+    {
+      "type": "DATASET_CAPABILITY_WARNING",
+      "source": "okx",
+      "dataset": "open_interest_volume",
+      "historical_depth": "unknown",
+      "snapshot_only": false,
+      "pit_safe": "partial",
+      "recommended_for_ml": "research_only",
+      "notes": null
+    },
+    {
+      "type": "DATASET_CAPABILITY_WARNING",
+      "source": "okx",
+      "dataset": "spot_taker_volume",
+      "historical_depth": "unknown",
+      "snapshot_only": false,
+      "pit_safe": "partial",
+      "recommended_for_ml": "research_only",
+      "notes": null
+    }
+  ],
+  "capabilities": {
+    "okx": {
+      "funding_rate_history": {
+        "historical_depth": "limited",
+        "snapshot_only": false,
+        "realtime": true,
+        "pit_safe": "partial",
+        "recommended_for_ml": false,
+        "recommended_for_realtime": true,
+        "recommended_for_regimes": "realtime_only",
+        "notes": "REST funding endpoint exists but returned empty for Jan 2024; use only when coverage audit confirms rows."
+      },
+      "open_interest_history": {
+        "historical_depth": "none",
+        "snapshot_only": true,
+        "realtime": true,
+        "pit_safe": false,
+        "recommended_for_ml": false,
+        "recommended_for_realtime": true,
+        "recommended_for_regimes": "realtime_only",
+        "notes": "Observed latest-window data despite historical request; exclude from backtest Gold."
+      },
+      "mark_price_history": {
+        "historical_depth": "full",
+        "snapshot_only": false,
+        "realtime": true,
+        "pit_safe": true,
+        "recommended_for_ml": true,
+        "recommended_for_realtime": true,
+        "recommended_for_regimes": true,
+        "notes": "Validated historical candles."
+      },
+      "index_price_history": {
+        "historical_depth": "full",
+        "snapshot_only": false,
+        "realtime": true,
+        "pit_safe": true,
+        "recommended_for_ml": true,
+        "recommended_for_realtime": true,
+        "recommended_for_regimes": true,
+        "notes": "Validated historical candles."
+      },
+      "long_short_account_ratio": {
+        "historical_depth": "unknown",
+        "snapshot_only": false,
+        "realtime": true,
+        "pit_safe": "partial",
+        "recommended_for_ml": "research_only",
+        "recommended_for_realtime": true,
+        "recommended_for_regimes": "research_only"
+      },
+      "open_interest_volume": {
+        "historical_depth": "unknown",
+        "snapshot_only": false,
+        "realtime": true,
+        "pit_safe": "partial",
+        "recommended_for_ml": "research_only",
+        "recommended_for_realtime": true,
+        "recommended_for_regimes": "research_only"
+      },
+      "spot_taker_volume": {
+        "historical_depth": "unknown",
+        "snapshot_only": false,
+        "realtime": true,
+        "pit_safe": "partial",
+        "recommended_for_ml": "research_only",
+        "recommended_for_realtime": true,
+        "recommended_for_regimes": "research_only"
+      }
+    }
+  }
+}

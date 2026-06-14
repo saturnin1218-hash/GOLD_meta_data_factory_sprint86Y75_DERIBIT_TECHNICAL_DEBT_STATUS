@@ -1,0 +1,11 @@
+sprint: 86Y.8A.13
+source: DefiLlama
+feature_prefix: defillama_
+publication_lag: 12h
+merge_policy: backward_asof
+pit_safe: true
+gold_strict_exclusions:
+  - bridges
+  - yields
+  - hacks
+  - paid_or_402_endpoints

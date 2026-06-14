@@ -1,0 +1,19 @@
+version: "86X.1.1"
+updated_at: "2026-06-04"
+archived_items:
+  - name: Deribit Settlements
+    status: BACKLOG_ARCHIVE
+    decision: removed_from_active_roadmap
+    reason:
+      - ROI insuffisant par rapport au coût de maintenance.
+      - Fréquence événementielle faible face au pipeline horaire.
+      - Reproductibilité live limitée.
+      - Redondance forte avec IV, skew, term structure, OI, block trades et combo trades.
+    forbidden_active_artifacts:
+      - dedicated_bronze_pipeline
+      - dedicated_silver_pipeline
+      - dedicated_gold_features
+      - ml_feature_family
+      - global_orchestrator_step
+      - active_capability_registry_entry
+    reevaluation_condition: Réévaluer seulement si un audit prédictif futur démontre un signal robuste lié aux expirations.

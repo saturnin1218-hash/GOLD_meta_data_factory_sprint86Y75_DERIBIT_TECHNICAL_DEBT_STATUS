@@ -1,0 +1,29 @@
+policy_version: yfinance_calendar_semantics_v3
+causal_contract: >
+  Bronze yfinance stores daily OHLCV snapshots with available_at metadata.
+  Silver recomputes/uses effective availability and merges backward_asof on
+  yf_effective_available_at so no crypto row can consume a market observation
+  before it is causally available.
+default_ticker_pack:
+  market_context: [^IXIC, ^GSPC, ^VIX, DX-Y.NYB, TLT, GC=F, CL=F, ^RUT, HYG, LQD, JPY=X, CNH=X, BTC-USD, ETH-USD, MSTR, COIN, BITO, ARKK, KWEB, EEM, XLF, XLE]
+  governance_status: required_market_context
+  priority_policy: single_level_no_tier_distinction
+markets:
+  US:
+    tickers: [^IXIC, ^GSPC, ^VIX, DX-Y.NYB, TLT, ^RUT, HYG, LQD]
+    timezone: America/New_York
+    typical_close_local: '16:00'
+    notes: Yahoo daily bars are normalized to UTC midnight; Silver availability uses market close plus configurable delay by default.
+  FX:
+    tickers: [JPY=X, CNH=X]
+    timezone: America/New_York
+    typical_close_local: '17:00'
+    notes: Daily FX bars are treated with a global FX calendar proxy; weekend/liquidity gaps are expected.
+  Futures:
+    tickers: [GC=F, CL=F]
+    timezone: America/Chicago
+    typical_close_local: '16:00'
+    notes: Futures settlement calendars can differ by contract; keep causal delay and NaN diagnostics.
+legacy_optional_tickers:
+  Europe: [^FCHI, ^GDAXI]
+  Japan: [^N225]

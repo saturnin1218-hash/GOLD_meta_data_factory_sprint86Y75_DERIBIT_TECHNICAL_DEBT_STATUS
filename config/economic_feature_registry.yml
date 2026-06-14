@@ -1,0 +1,52 @@
+version: 86X.1
+features:
+  pattern:block_trade_ratio:
+    source: Deribit
+    category: Options Flow
+    feature_type: options_flow
+    formula: block_trade_volume / total_volume
+    economic_interpretation: Mesure la part relative des block trades, souvent associés aux flux institutionnels.
+    market_hypothesis: Une hausse peut signaler une intervention d'acteurs sophistiqués avant variation de prix ou de volatilité.
+    expected_direction: context_dependent
+    horizon: 1h-24h
+    limitations: Sensible aux gros prints isolés et à la qualité de classification.
+  pattern:combo_trade_ratio:
+    source: Deribit
+    category: Options Flow
+    feature_type: options_flow
+    formula: combo_trade_count / total_trade_count
+    economic_interpretation: Mesure l'activité options multi-jambes et les stratégies structurées.
+    market_hypothesis: Une hausse peut signaler repositionnement sophistiqué sur volatilité, skew ou maturité.
+    expected_direction: context_dependent
+    horizon: 4h-24h
+    limitations: Ne donne pas seule le sens directionnel.
+  pattern:buy_sell_imbalance:
+    source: Deribit
+    category: Options Flow
+    feature_type: options_flow
+    formula: (buy_volume - sell_volume) / (buy_volume + sell_volume)
+    economic_interpretation: Mesure la pression acheteuse/vendeuse observée dans les transactions options.
+    market_hypothesis: Un déséquilibre persistant peut précéder une pression directionnelle sur BTC.
+    expected_direction: signed
+    horizon: 1h-4h
+    limitations: Peut être bruité par microstructure et classification buyer/seller.
+  pattern:iv_p90:
+    source: Deribit
+    category: Options Volatility
+    feature_type: implied_volatility
+    formula: percentile_90(implied_volatility)
+    economic_interpretation: Mesure le haut de distribution de volatilité implicite.
+    market_hypothesis: Une hausse peut signaler stress, demande de protection ou anticipation d'un mouvement ample.
+    expected_direction: volatility_up
+    horizon: 4h-24h
+    limitations: Indique surtout le risque de mouvement, pas toujours le sens.
+  pattern:premium_vs_mark_mean:
+    source: Deribit
+    category: Options Flow
+    feature_type: options_pricing_pressure
+    formula: mean(trade_price - mark_price)
+    economic_interpretation: Mesure l'écart moyen entre prix traité et mark price.
+    market_hypothesis: Un premium durable peut indiquer une demande agressive sur certaines options.
+    expected_direction: context_dependent
+    horizon: 1h-24h
+    limitations: Dépend des strikes, maturités et conditions de liquidité.

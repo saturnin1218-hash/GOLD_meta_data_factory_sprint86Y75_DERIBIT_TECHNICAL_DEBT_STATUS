@@ -1,0 +1,36 @@
+version: "86X.1.1"
+updated_at: "2026-06-04"
+status: active
+active_priorities:
+  - id: P1
+    name: Predictive Feature Audit
+    sprint: 86X.2
+    status: active
+    objective: Mesurer le pouvoir prédictif réel des features sur BTC+1h, BTC+4h et BTC+24h.
+  - id: P2
+    name: Economic Registry Backfill
+    sprint: 86X.3
+    status: active
+    objective: Compléter la documentation économique officielle des features.
+  - id: P3
+    name: Governance Final Audit
+    sprint: 86X.4
+    status: active
+    objective: Vérifier la cohérence capability registry, feature catalog, economic registry et manifests.
+  - id: P4
+    name: Historical Deribit Expansion
+    sprint: 86Y.1
+    status: active
+    objective: Étendre l'historique Deribit options BTC utile au ML.
+  - id: P5
+    name: Dune Robustness Monitoring
+    sprint: 86Y.2
+    status: active
+    objective: Surveiller BTC CEX Netflow, coverage, exchange mapping et cas 0 rows.
+  - id: P6
+    name: OKX Open Interest Improvement
+    sprint: 86Y.3
+    status: active
+    objective: Suivre les limites Rubik 1D et rechercher un enrichissement éventuel.
+explicitly_not_active:
+  - Deribit Settlements

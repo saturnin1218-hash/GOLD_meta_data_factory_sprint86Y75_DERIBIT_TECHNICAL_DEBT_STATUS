@@ -1,0 +1,22 @@
+technical_debt:
+  - id: DT-DUNE-001
+    title: Generic CEX Netflow Economic Normalization
+    status: deferred
+    priority: medium
+    introduced_in: 86Y.15
+    component: dune.generic_cex_netflow
+    reason: >
+      The first production candidate standardizes CEX netflow by chain and asset,
+      but the existing Dune Bronze/Silver canonical schema exposes a single value
+      column. Full cross-asset comparability requires additional economic
+      normalization that should not block initial integration.
+    current_behavior:
+      - BTC rows use native BTC units.
+      - EVM stablecoin rows use USD values from tokens.transfers.amount_usd.
+      - No market-cap-relative or historical z-score normalization is produced yet.
+    future_work:
+      - Add value_native and value_usd support in the Dune schema or derived Gold layer.
+      - Add netflow_pct_mcap = value_usd / market_cap_usd.
+      - Add netflow_zscore_30d and netflow_zscore_90d.
+      - Compare generic_cex_netflow(bitcoin,BTC) against legacy btc_cex_netflow.
+      - Compare generic EVM native assets against legacy eth_cex_netflow before replacing it.

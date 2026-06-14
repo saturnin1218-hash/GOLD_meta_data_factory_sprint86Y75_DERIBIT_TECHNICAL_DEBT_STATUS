@@ -1,0 +1,16 @@
+{
+  "status": "ok",
+  "active_roadmap_path": "config/roadmap/active_roadmap.yml",
+  "backlog_archive_path": "config/roadmap/backlog_archive.yml",
+  "archived_item": "Deribit Settlements",
+  "active_reference_count": 0,
+  "archive_reference_count": 1,
+  "active_references": [],
+  "archive_references": [
+    {
+      "path": "$[0].name",
+      "value": "Deribit Settlements"
+    }
+  ],
+  "decision": "archived_not_active"
+}

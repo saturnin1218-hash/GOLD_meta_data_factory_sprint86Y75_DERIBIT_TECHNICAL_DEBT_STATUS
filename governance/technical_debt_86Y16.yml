@@ -1,0 +1,18 @@
+technical_debt:
+  - id: DT-DUNE-001
+    title: Generic CEX Netflow Economic Normalization
+    status: deferred
+    priority: medium
+    description: >
+      generic_cex_netflow currently preserves native or stablecoin USD-like values.
+      Future work should add value_usd, netflow_pct_mcap, exchange-balance normalization,
+      and rolling z-scores for multi-cycle comparability.
+
+  - id: DT-DUNE-002
+    title: Chain Whale Flow Economic Normalization
+    status: deferred
+    priority: medium
+    description: >
+      chain_whale_to_cex_flow uses a 1M USD threshold for EVM stablecoins and a native
+      100 BTC threshold for Bitcoin. Future work should normalize BTC whale flow to USD
+      using PIT-safe price data and consider chain/asset-specific relative thresholds.

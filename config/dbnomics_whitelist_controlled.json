@@ -1,0 +1,207 @@
+{
+  "schema_version": "dbnomics_controlled_whitelist_v1",
+  "production_policy": "controlled_whitelist_only",
+  "discover_policy": "dbnomics-discover is exploratory only and must not be part of the production global pipeline",
+  "notes": "Sprint 86Y.5A.3E manual Core16 injection. Only 16 DBnomics series are enabled to complement the existing FRED/ALFRED macro block and avoid duplicating FEDFUNDS, DGS2/DGS10/T10Y2Y, M2SL, WALCL, RRPONTSYD, STLFSI4, BAMLH0A0HYM2, CPIAUCSL, UNRATE, DTWEXBGS and VIXCLS.",
+  "core_policy": {
+    "enabled_series_count": 16,
+    "selection_principle": "Small production core: global liquidity, global credit, credit stress, non-US policy rates and reserve composition.",
+    "why_not_311": "The 311 validated DBnomics series are retained as research candidates only; production starts with a compact Core16 to reduce collinearity, overfitting risk and backfill cost.",
+    "fred_alfred_overlap_rule": "Do not duplicate FRED/ALFRED US core series when FRED is the simpler source; use DBnomics for non-US/global institutional macro factors."
+  },
+  "series": [
+    {
+      "series_spec": "BIS/WS_GLI/Q.USD.3P.N.A.I.B.771",
+      "enabled": true,
+      "tier": "gold_candidate",
+      "theme": "global_liquidity",
+      "core_id": "gli_usd_outside_us_nonbank_credit",
+      "label": "USD-denominated credit to non-bank borrowers outside the United States",
+      "frequency": "Q",
+      "why": "Complements FRED US liquidity by measuring offshore USD credit/liquidity outside the US. Useful for BTC global dollar-liquidity regimes.",
+      "fred_alfred_overlap": "No direct overlap; FRED covers US monetary aggregates/Fed balance sheet, not offshore USD credit."
+    },
+    {
+      "series_spec": "BIS/WS_GLI/Q.EUR.3P.N.A.I.B.771",
+      "enabled": true,
+      "tier": "gold_candidate",
+      "theme": "global_liquidity",
+      "core_id": "gli_eur_outside_ea_nonbank_credit",
+      "label": "EUR-denominated credit to non-bank borrowers outside the euro area",
+      "frequency": "Q",
+      "why": "Measures euro liquidity exported outside the euro area; complementary to US/FRED liquidity variables.",
+      "fred_alfred_overlap": "No direct overlap."
+    },
+    {
+      "series_spec": "BIS/WS_GLI/Q.USD.4T.N.A.I.B.771",
+      "enabled": true,
+      "tier": "gold_candidate",
+      "theme": "global_liquidity",
+      "core_id": "gli_usd_eme_nonbank_credit",
+      "label": "USD-denominated credit to non-bank borrowers in emerging market economies",
+      "frequency": "Q",
+      "why": "Captures USD liquidity pressure in EMEs, often important for risk-on/risk-off crypto regimes.",
+      "fred_alfred_overlap": "No direct overlap."
+    },
+    {
+      "series_spec": "BIS/WS_TC/Q.US.P.A.M.770.A",
+      "enabled": true,
+      "tier": "gold_candidate",
+      "theme": "credit",
+      "core_id": "tc_us_private_credit_pct_gdp",
+      "label": "United States private non-financial sector credit, all sectors, % of GDP",
+      "frequency": "Q",
+      "why": "Credit-cycle complement to FRED rates/M2/Fed balance sheet; not a duplicate of FEDFUNDS, DGS, M2SL or WALCL.",
+      "fred_alfred_overlap": "Partial macro overlap with US credit conditions, but not already collected as total private credit-to-GDP."
+    },
+    {
+      "series_spec": "BIS/WS_TC/Q.5R.P.A.M.799.A",
+      "enabled": true,
+      "tier": "gold_candidate",
+      "theme": "credit",
+      "core_id": "tc_advanced_economies_private_credit_pct_gdp_ppp",
+      "label": "Advanced economies private non-financial sector credit, all sectors, % of GDP using PPP exchange rates",
+      "frequency": "Q",
+      "why": "Proxy for euro/advanced-economy credit cycle when explicit euro-area WS_TC is not available in validated candidates.",
+      "fred_alfred_overlap": "No direct overlap; broad advanced-economy credit aggregate."
+    },
+    {
+      "series_spec": "BIS/WS_TC/Q.CN.P.A.M.770.A",
+      "enabled": true,
+      "tier": "gold_candidate",
+      "theme": "credit",
+      "core_id": "tc_china_private_credit_pct_gdp",
+      "label": "China private non-financial sector credit, all sectors, % of GDP",
+      "frequency": "Q",
+      "why": "China credit impulse is a major global liquidity/risk factor not covered by FRED/ALFRED core series.",
+      "fred_alfred_overlap": "No direct overlap."
+    },
+    {
+      "series_spec": "BIS/WS_CREDIT_GAP/Q.US.P.A.C",
+      "enabled": true,
+      "tier": "gold_candidate",
+      "theme": "credit_gap",
+      "core_id": "credit_gap_us_private",
+      "label": "United States private non-financial sector credit-to-GDP gap, actual minus trend",
+      "frequency": "Q",
+      "why": "Credit overheating/stress proxy; complementary to FRED STLFSI4/high-yield spread.",
+      "fred_alfred_overlap": "Complementary, not duplicate."
+    },
+    {
+      "series_spec": "BIS/WS_CREDIT_GAP/Q.CN.P.A.C",
+      "enabled": true,
+      "tier": "gold_candidate",
+      "theme": "credit_gap",
+      "core_id": "credit_gap_china_private",
+      "label": "China private non-financial sector credit-to-GDP gap, actual minus trend",
+      "frequency": "Q",
+      "why": "China credit excess/fragility proxy, useful for global liquidity and risk appetite.",
+      "fred_alfred_overlap": "No direct overlap."
+    },
+    {
+      "series_spec": "BIS/WS_DSR/Q.US.P",
+      "enabled": true,
+      "tier": "gold_candidate",
+      "theme": "debt_service_ratio",
+      "core_id": "dsr_us_private",
+      "label": "United States private non-financial sector debt service ratio",
+      "frequency": "Q",
+      "why": "Measures private-sector debt burden; distinct from policy rates and spreads already in FRED.",
+      "fred_alfred_overlap": "Complementary, not duplicate."
+    },
+    {
+      "series_spec": "BIS/WS_DSR/Q.CN.P",
+      "enabled": true,
+      "tier": "gold_candidate",
+      "theme": "debt_service_ratio",
+      "core_id": "dsr_china_private",
+      "label": "China private non-financial sector debt service ratio",
+      "frequency": "Q",
+      "why": "China debt-burden proxy unavailable in FRED core macro block.",
+      "fred_alfred_overlap": "No direct overlap."
+    },
+    {
+      "series_spec": "BIS/WS_CBPOL/M.XM",
+      "enabled": true,
+      "tier": "gold_candidate",
+      "theme": "policy_rate",
+      "core_id": "policy_rate_ecb_monthly",
+      "label": "Euro area central bank policy rate, monthly end of period",
+      "frequency": "M",
+      "why": "Non-US policy rate; FRED already covers Fed funds, so ECB adds international monetary stance.",
+      "fred_alfred_overlap": "No duplicate of FEDFUNDS."
+    },
+    {
+      "series_spec": "BIS/WS_CBPOL/M.JP",
+      "enabled": true,
+      "tier": "gold_candidate",
+      "theme": "policy_rate",
+      "core_id": "policy_rate_boj_monthly",
+      "label": "Japan central bank policy rate, monthly end of period",
+      "frequency": "M",
+      "why": "BoJ stance is important for global liquidity and yen carry/risk regimes.",
+      "fred_alfred_overlap": "No direct overlap."
+    },
+    {
+      "series_spec": "BIS/WS_CBPOL/M.CN",
+      "enabled": true,
+      "tier": "gold_candidate",
+      "theme": "policy_rate",
+      "core_id": "policy_rate_pboc_monthly",
+      "label": "China central bank policy rate, monthly end of period",
+      "frequency": "M",
+      "why": "PBoC stance complements China credit variables and is not present in FRED core collection.",
+      "fred_alfred_overlap": "No direct overlap."
+    },
+    {
+      "series_spec": "BIS/WS_CBPOL/M.GB",
+      "enabled": true,
+      "tier": "gold_candidate",
+      "theme": "policy_rate",
+      "core_id": "policy_rate_boe_monthly",
+      "label": "United Kingdom central bank policy rate, monthly end of period",
+      "frequency": "M",
+      "why": "Adds BoE policy stance; useful for G4 liquidity/risk conditions.",
+      "fred_alfred_overlap": "No direct overlap."
+    },
+    {
+      "series_spec": "IMF/COFER/Q.W00.RAXGFXARUSDRT_PT",
+      "enabled": true,
+      "tier": "gold_candidate",
+      "theme": "reserves",
+      "core_id": "cofer_usd_share",
+      "label": "Share of allocated global FX reserves in US dollars",
+      "frequency": "Q",
+      "why": "Tracks dollar reserve dominance; complements DXY/FRED broad dollar but measures reserve allocation.",
+      "fred_alfred_overlap": "Complementary to DTWEXBGS, not duplicate."
+    },
+    {
+      "series_spec": "IMF/COFER/Q.W00.RAXGFXAREURORT_PT",
+      "enabled": true,
+      "tier": "gold_candidate",
+      "theme": "reserves",
+      "core_id": "cofer_eur_share",
+      "label": "Share of allocated global FX reserves in euro",
+      "frequency": "Q",
+      "why": "Tracks euro reserve share and global reserve composition.",
+      "fred_alfred_overlap": "No direct overlap."
+    }
+  ],
+  "research_backlog_disabled": [],
+  "examples_disabled": [
+    {
+      "series_spec": "FRED/DGS10/DGS10",
+      "enabled": false,
+      "tier": "example_only",
+      "theme": "rates",
+      "comment": "Example format only; FRED/ALFRED is collected by the macro block, not via DBnomics Core16."
+    },
+    {
+      "series_spec": "FRED/FEDFUNDS/FEDFUNDS",
+      "enabled": false,
+      "tier": "example_only",
+      "theme": "rates",
+      "comment": "Example format only; FEDFUNDS should remain in FRED/ALFRED, not DBnomics Core16."
+    }
+  ]
+}
